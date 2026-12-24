@@ -5,20 +5,20 @@
 
 <div class="tech-about">
   <header class="tech-section-intro" data-reveal>
-    <div class="tech-section-code"><span>01</span> / PROFILE</div>
+    <div class="tech-section-code"><b>01</b> / <span data-scramble>Profile</span></div>
     <h2>Biography</h2>
     <p>From physical systems to autonomous intelligence.</p>
   </header>
 
   <div class="tech-bio-grid">
     <article class="tech-panel tech-bio-copy" data-reveal>
-      <div class="tech-panel-label"><span>IDENTITY.LOG</span><i></i></div>
+      <div class="tech-panel-label"><span>Background</span><i></i></div>
       <div class="article-style">{{ $personPage.Content }}</div>
     </article>
 
     <aside class="tech-status-stack" data-reveal data-reveal-delay="120">
       <div class="tech-panel tech-status-panel" data-tilt>
-        <div class="tech-panel-label"><span>CURRENT.STATUS</span><i class="is-live"></i></div>
+        <div class="tech-panel-label"><span>Currently</span><i class="is-live"></i></div>
         <div class="tech-status-line"><span>ROLE</span><strong>PhD Candidate</strong></div>
         <div class="tech-status-line"><span>LAB</span><strong>iMVR · NUS</strong></div>
         <div class="tech-status-line"><span>VENTURE</span><strong>Co-founder &amp; CTO · Autodemia</strong></div>
@@ -26,7 +26,7 @@
       </div>
 
       <div class="tech-panel tech-connect-panel">
-        <div class="tech-panel-label"><span>CONNECT.PORTS</span><i></i></div>
+        <div class="tech-panel-label"><span>Connect</span><i></i></div>
         <div class="tech-connect-links">
           {{ range $person.social }}
             {{ $pack := or .icon_pack "fas" }}
@@ -36,7 +36,7 @@
             {{ $scheme := (urls.Parse $link).Scheme }}
             {{ if not $scheme }}{{ $link = .link | relLangURL }}{{ end }}
             <a href="{{ $link | safeURL }}" {{ if in (slice "http" "https") $scheme }}target="_blank" rel="noopener"{{ end }} aria-label="{{ .icon }}">
-              <i class="{{ $pack }} {{ $packPrefix }}-{{ .icon }}" aria-hidden="true"></i><span>{{ upper .icon }}</span>
+              <i class="{{ $pack }} {{ $packPrefix }}-{{ .icon }}" aria-hidden="true"></i><span>{{ if eq .icon "envelope" }}Email{{ else }}{{ .icon }}{{ end }}</span>
             </a>
           {{ end }}
         </div>
@@ -46,7 +46,7 @@
 
   {{ with $person.interests }}
   <div class="tech-subsection-head" data-reveal>
-    <span>RESEARCH MODULES</span><b>04 ACTIVE THREADS</b>
+    <span>Research interests</span>
   </div>
   <div class="tech-interest-grid">
     {{ range $index, $interest := . }}
